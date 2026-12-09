@@ -1,193 +1,3 @@
-// import React, { useState } from 'react';
-// import { motion } from 'framer-motion';
-// import { Mail, Phone, MapPin, Send, Building2, Clock } from 'lucide-react';
-// import { Button } from '@/components/ui/button';
-// import { Input } from '@/components/ui/input';
-// import { Textarea } from '@/components/ui/textarea';
-// import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-// import { toast } from 'sonner';
-
-// export default function Contact() {
-//   const [formData, setFormData] = useState({
-//     name: '', email: '', company: '', phone: '', subject: '', message: ''
-//   });
-//   const [sending, setSending] = useState(false);
-
-//   const handleSubmit = async (e) => {
-//   e.preventDefault();
-//   setSending(true);
-
-//   try {
-//     const response = await fetch('/send-email.php', {
-//       method: 'POST',
-//       headers: {
-//         'Content-Type': 'application/json',
-//       },
-//       body: JSON.stringify(formData),
-//     });
-
-//     if (response.ok) {
-//       alert('Message sent successfully!');
-//       setFormData({ name: '', email: '', company: '', phone: '', subject: '', message: '' });
-//     } else {
-//       throw new Error('Server error');
-//     }
-//   } catch (error) {
-//     alert('Failed to send message.');
-//   } finally {
-//     setSending(false);
-//   }
-// };
-
-//   return (
-//     <div>
-//       {/* Hero */}
-//       <section className="bg-gray-600 pt-12 pb-16">
-//         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-//           <span className="font-mono text-xs text-signal-red tracking-widest uppercase">Contact</span>
-//           <h1 className="font-heading font-bold text-4xl md:text-6xl text-white mt-3 mb-4">
-//             Get In <span className="text-signal-red">Touch</span>
-//           </h1>
-//           <p className="text-gray-400 text-lg max-w-2xl">
-//             Whether you need Beckhoff products, technical support, or a custom automation solution —
-//             our team is ready to assist.
-//           </p>
-//         </div>
-//       </section>
-
-//       <section className="bg-industrial-grey py-16 md:py-24">
-//         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-//           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-//             {/* Contact Info */}
-//             <div className="space-y-6">
-//               <div>
-//                 <h2 className="font-heading font-bold text-2xl text-text-primary mb-6">Contact Information</h2>
-//               </div>
-
-//               {[
-//               { icon: Building2, label: 'Company', value: 'East New Technology' },
-//               { icon: MapPin, label: 'Address', value: 'Cairo, Egypt' },
-//               { icon: Mail, label: 'Email', value: 'info@eastnewtech.com' },
-//               { icon: Phone, label: 'Phone', value: '+20 101 150 4011 , +20 122 260 9603' },
-//               { icon: Clock, label: 'Working Hours', value: 'Sun – Thu: 9:00 AM – 5:00 PM' }].
-//               map((item) =>
-//               <div key={item.label} className="flex items-start gap-4">
-//                   <div className="w-10 h-10 bg-signal-red/10 rounded-sm flex items-center justify-center shrink-0">
-//                     <item.icon className="w-5 h-5 text-signal-red" />
-//                   </div>
-//                   <div>
-//                     <span className="block font-mono text-xs text-gray-400 uppercase">{item.label}</span>
-//                     <span className="block text-sm mt-0.5 text-text-primary">{item.value}</span>
-//                   </div>
-//                 </div>
-//               )}
-
-//               <div className="bg-gray-600 rounded-sm p-6 mt-8">
-//                 <span className="font-mono text-xs text-signal-red tracking-wider">BECKHOFF PRODUCTS</span>
-//                 <p className="text-gray-400 text-sm mt-2">
-//                   For direct product inquiries and quotations, reach out to our sales team.
-//                   We provide the full Beckhoff product catalog with local support.
-//                 </p>
-//               </div>
-//             </div>
-
-//             {/* Contact Form */}
-//             <motion.div
-//               initial={{ opacity: 0, y: 20 }}
-//               animate={{ opacity: 1, y: 0 }}
-//               className="lg:col-span-2">
-
-//               <div className="bg-white rounded-sm border border-gray-200 p-8">
-//                 <h3 className="font-heading font-semibold text-xl text-text-primary mb-6">Send us a Message</h3>
-//                 <form onSubmit={handleSubmit} className="space-y-5">
-//                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-//                     <div>
-//                       <label className="block font-mono text-xs text-gray-400 uppercase mb-1.5">Full Name *</label>
-//                       <Input
-//                         required
-//                         value={formData.name}
-//                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-//                         className="rounded-sm"
-//                         placeholder="Your name" />
-
-//                     </div>
-//                     <div>
-//                       <label className="block font-mono text-xs text-gray-400 uppercase mb-1.5">Email *</label>
-//                       <Input
-//                         required
-//                         type="email"
-//                         value={formData.email}
-//                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-//                         className="rounded-sm"
-//                         placeholder="your@email.com" />
-
-//                     </div>
-//                     <div>
-//                       <label className="block font-mono text-xs text-gray-400 uppercase mb-1.5">Company</label>
-//                       <Input
-//                         value={formData.company}
-//                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-//                         className="rounded-sm"
-//                         placeholder="Company name" />
-
-//                     </div>
-//                     <div>
-//                       <label className="block font-mono text-xs text-gray-400 uppercase mb-1.5">Phone</label>
-//                       <Input
-//                         value={formData.phone}
-//                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-//                         className="rounded-sm"
-//                         placeholder="+20 XXXXXXXXXX" />
-
-//                     </div>
-//                   </div>
-
-//                   <div>
-//                     <label className="block font-mono text-xs text-gray-400 uppercase mb-1.5">Subject *</label>
-//                     <Select value={formData.subject} onValueChange={(v) => setFormData({ ...formData, subject: v })}>
-//                       <SelectTrigger className="rounded-sm">
-//                         <SelectValue placeholder="Select a subject" />
-//                       </SelectTrigger>
-//                       <SelectContent>
-//                         <SelectItem value="product_inquiry">Product Inquiry</SelectItem>
-//                         <SelectItem value="technical_support">Technical Support</SelectItem>
-//                         <SelectItem value="project_consultation">Project Consultation</SelectItem>
-//                         <SelectItem value="training">Training & Webinars</SelectItem>
-//                         <SelectItem value="general">General Inquiry</SelectItem>
-//                       </SelectContent>
-//                     </Select>
-//                   </div>
-
-//                   <div>
-//                     <label className="block font-mono text-xs text-gray-400 uppercase mb-1.5">Message *</label>
-//                     <Textarea
-//                       required
-//                       value={formData.message}
-//                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-//                       className="rounded-sm min-h-[120px]"
-//                       placeholder="Describe your inquiry..." />
-
-//                   </div>
-
-//                   <Button
-//                     type="submit"
-//                     disabled={sending}
-//                     className="bg-signal-red hover:bg-red-700 text-white rounded-sm w-full md:w-auto px-8 font-heading font-semibold">
-
-//                     {sending ? 'Sending...' :
-//                     <>Send Message <Send className="w-4 h-4 ml-2" /></>
-//                     }
-//                   </Button>
-//                 </form>
-//               </div>
-//             </motion.div>
-//           </div>
-//         </div>
-//       </section>
-//     </div>);
-
-// }
-
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -197,7 +7,6 @@ import {
   Send,
   Building2,
   Clock,
-  ArrowUpRight,
   CheckCircle2,
   Zap,
   MessageSquare,
@@ -337,8 +146,12 @@ export default function Contact() {
   const labelClass =
     "block text-xs font-semibold tracking-wider uppercase text-gray-500 mb-2";
 
+  const selectItemClass =
+    "relative flex w-full cursor-pointer select-none items-center rounded-lg py-3 pl-3 pr-3 text-sm text-gray-700 outline-none transition-colors duration-200 focus:bg-red-50 focus:text-red-700 data-[highlighted]:bg-red-50 data-[highlighted]:text-red-700 data-[state=checked]:bg-red-50 data-[state=checked]:text-red-700";
+
   return (
     <div className="overflow-hidden bg-white relative">
+      {/* SVG Filter for Blob Button */}
       <svg aria-hidden="true" focusable="false" className="absolute w-0 h-0">
         <defs>
           <filter id="blob-goo">
@@ -502,7 +315,6 @@ export default function Contact() {
               </div>
 
               {/* Beckhoff Technology Card */}
-
               <motion.div
                 variants={fadeUp}
                 className="mt-6 relative overflow-hidden bg-[#151719] rounded-xl p-7"
@@ -512,7 +324,6 @@ export default function Contact() {
                 <div className="relative">
                   <div className="flex items-center gap-2 text-red-500">
                     <Zap size={17} />
-
                     <span className="text-xs font-bold tracking-widest">
                       BECKHOFF TECHNOLOGY
                     </span>
@@ -541,12 +352,10 @@ export default function Contact() {
             >
               <div className="bg-white rounded-2xl border border-gray-100 shadow-[0_15px_60px_rgba(0,0,0,0.05)] p-6 md:p-10 lg:p-12">
                 {/* Form Header */}
-
                 <div className="flex items-start justify-between gap-4 mb-9">
                   <div>
                     <div className="flex items-center gap-2 text-red-600">
                       <MessageSquare size={17} />
-
                       <span className="text-xs font-bold tracking-widest uppercase">
                         Send an Inquiry
                       </span>
@@ -570,7 +379,6 @@ export default function Contact() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                       <label className={labelClass}>Full Name *</label>
-
                       <Input
                         required
                         value={formData.name}
@@ -607,7 +415,6 @@ export default function Contact() {
 
                     <div>
                       <label className={labelClass}>Phone Number</label>
-
                       <Input
                         type="tel"
                         value={formData.phone}
@@ -619,38 +426,61 @@ export default function Contact() {
                     </div>
                   </div>
 
+                  {/* Subject Dropdown */}
                   <div>
                     <label className={labelClass}>Subject *</label>
+
                     <Select
                       value={formData.subject}
                       onValueChange={(v) => updateField("subject", v)}
                     >
-                      <SelectTrigger className={`${inputClass} w-full`}>
+                      <SelectTrigger
+                        className={`${inputClass} w-full hover:border-gray-300 data-[state=open]:border-red-400 data-[state=open]:bg-white focus:ring-2 focus:ring-red-500/10`}
+                      >
                         <SelectValue placeholder="What can we help you with?" />
                       </SelectTrigger>
 
-                      <SelectContent>
-                        <SelectItem value="product_inquiry">
+                      <SelectContent
+                        position="popper"
+                        sideOffset={8}
+                        className="z-[100] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-gray-200 bg-white p-2 text-gray-700 shadow-[0_12px_35px_rgba(0,0,0,0.12)] animate-in fade-in-0 zoom-in-95"
+                      >
+                        <SelectItem
+                          value="product_inquiry"
+                          className={selectItemClass}
+                        >
                           Product Inquiry
                         </SelectItem>
 
-                        <SelectItem value="technical_support">
+                        <SelectItem
+                          value="technical_support"
+                          className={selectItemClass}
+                        >
                           Technical Support
                         </SelectItem>
 
-                        <SelectItem value="project_consultation">
+                        <SelectItem
+                          value="project_consultation"
+                          className={selectItemClass}
+                        >
                           Project Consultation
                         </SelectItem>
 
-                        <SelectItem value="training">
+                        <SelectItem
+                          value="training"
+                          className={selectItemClass}
+                        >
                           Training & Webinars
                         </SelectItem>
 
-                        <SelectItem value="general">General Inquiry</SelectItem>
+                        <SelectItem value="general" className={selectItemClass}>
+                          General Inquiry
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
+                  {/* Message */}
                   <div>
                     <label className={labelClass}>Your Message *</label>
                     <Textarea
@@ -662,6 +492,7 @@ export default function Contact() {
                     />
                   </div>
 
+                  {/* Submit Button */}
                   <div className="pt-3">
                     <button
                       type="submit"
