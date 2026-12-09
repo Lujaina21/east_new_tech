@@ -1,6 +1,6 @@
 # East New Technology Website
 
-Standalone React + Vite website. The frontend does not require Base44 or a Base44 backend.
+Standalone React + Vite website.
 
 ## Run locally
 
