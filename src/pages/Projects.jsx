@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   MapPin,
   Calendar,
@@ -127,7 +123,12 @@ const modalItem = {
 };
 
 /* Reuses the blob button styles from the other website pages */
-function BlobButton({ onClick, children, variant = "primary", className = "" }) {
+function BlobButton({
+  onClick,
+  children,
+  variant = "primary",
+  className = "",
+}) {
   return (
     <button
       type="button"
@@ -603,13 +604,9 @@ export default function Projects() {
               role="dialog"
               aria-modal="true"
               aria-label={selectedProject.name}
-              initial={
-                reduce ? false : { opacity: 0, scale: 0.94, y: 35 }
-              }
+              initial={reduce ? false : { opacity: 0, scale: 0.94, y: 35 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={
-                reduce ? undefined : { opacity: 0, scale: 0.96, y: 20 }
-              }
+              exit={reduce ? undefined : { opacity: 0, scale: 0.96, y: 20 }}
               transition={{ type: "spring", stiffness: 260, damping: 28 }}
               className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
               onClick={(e) => e.stopPropagation()}
@@ -620,9 +617,7 @@ export default function Projects() {
                   {selectedProject.images.map((img, i) => (
                     <motion.div
                       key={`${selectedProject.id}-${i}`}
-                      initial={
-                        reduce ? false : { opacity: 0, scale: 1.06 }
-                      }
+                      initial={reduce ? false : { opacity: 0, scale: 1.06 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{
                         duration: 0.8,
